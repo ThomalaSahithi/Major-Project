@@ -1,0 +1,648 @@
+{
+  "cpr": {
+    "title": "CPR (Cardiopulmonary Resuscitation)",
+    "category": "cpr",
+    "steps": [
+      "Check the scene for safety",
+      "Check if the person is responsive",
+      "Call for emergency help",
+      "Open the airway",
+      "Check for breathing",
+      "Begin chest compressions (100-120 per minute, 2 inches deep)",
+      "Give rescue breaths (30 compressions to 2 breaths)",
+      "Continue until help arrives"
+    ],
+    "warning": "Only perform CPR if you are trained. Hands-only CPR is acceptable for untrained bystanders."
+  },
+
+  "choking": {
+    "title": "Choking",
+    "category": "choking",
+    "steps": [
+      "Ask 'Are you choking?'",
+      "If they can't speak, perform Heimlich maneuver",
+      "Stand behind them and wrap arms around their waist",
+      "Make a fist above their navel",
+      "Grasp fist with other hand and thrust inward and upward",
+      "Repeat until object is expelled",
+      "If person becomes unconscious, begin CPR"
+    ],
+    "warning": "For pregnant or obese individuals, perform chest thrusts instead."
+  },
+
+  "severeBleeding": {
+    "title": "Severe Bleeding",
+    "category": "wounds",
+    "steps": [
+      "Put on gloves if available",
+      "Apply direct pressure with a clean cloth",
+      "Elevate injured area above heart if possible",
+      "Apply a pressure bandage",
+      "If blood soaks through, add more cloth on top",
+      "Monitor for shock",
+      "Seek medical attention"
+    ],
+    "warning": "If bleeding is severe or will not stop, call emergency services immediately."
+  },
+
+  "burns": {
+    "title": "Burns",
+    "category": "burns",
+    "steps": [
+      "Stop the burning process",
+      "Cool the burn with cool running water for 10–15 minutes",
+      "Cover with sterile gauze or clean cloth",
+      "Do not apply ice, butter, or ointments",
+      "Do not break blisters",
+      "Seek medical help for severe burns"
+    ],
+    "warning": "For severe burns (large area, face, or deep burns), call emergency services immediately."
+  },
+
+  "heartAttack": {
+    "title": "Heart Attack",
+    "category": "emergency",
+    "steps": [
+      "Call emergency immediately",
+      "Have the person sit or lie down",
+      "Loosen tight clothing",
+      "Ask if they take nitroglycerin",
+      "If prescribed, help them take it",
+      "If unconscious and not breathing, begin CPR",
+      "Stay with them until help arrives"
+    ],
+    "warning": "THIS IS AN EMERGENCY. CALL AN AMBULANCE IMMEDIATELY."
+  },
+
+  "stroke": {
+    "title": "Stroke",
+    "category": "emergency",
+    "steps": [
+      "Face: Ask them to smile, check for drooping",
+      "Arms: Ask them to raise both arms, check if one falls",
+      "Speech: Ask them to speak, check if slurred",
+      "Time: If any sign is present, call emergency immediately",
+      "Note the time symptoms started",
+      "Keep them comfortable and calm",
+      "Do not give food or drink"
+    ],
+    "warning": "THIS IS AN EMERGENCY. CALL AN AMBULANCE IMMEDIATELY."
+  },
+
+  "fracture": {
+    "title": "Fracture",
+    "category": "injury",
+    "steps": [
+      "Keep the injured area still",
+      "Apply ice pack wrapped in cloth",
+      "If bleeding, control with sterile dressing",
+      "Immobilize with a splint",
+      "Do not try to realign the bone",
+      "Seek medical attention immediately",
+      "Monitor for shock"
+    ],
+    "warning": "For open or severe fractures, call emergency services immediately."
+  },
+
+  "snakeBite": {
+    "title": "Snake Bite",
+    "category": "emergency",
+    "steps": [
+      "Call emergency services immediately",
+      "Keep the victim calm and still",
+      "Remove tight clothing or jewelry",
+      "Keep the bitten area below heart level",
+      "Do not apply a tourniquet",
+      "Do not cut or suck the wound",
+      "Do not apply ice",
+      "Try to remember the snake's appearance"
+    ],
+    "warning": "THIS IS AN EMERGENCY. GET TO A HOSPITAL IMMEDIATELY."
+  },
+
+  "poisoning": {
+    "title": "Poisoning",
+    "category": "emergency",
+    "steps": [
+      "Call poison control or emergency services immediately",
+      "Try to identify what was swallowed",
+      "Do not induce vomiting unless told to do so",
+      "If vomiting occurs, place person on their side",
+      "Check breathing and consciousness",
+      "Bring the poison container to the hospital",
+      "Follow medical instructions"
+    ],
+    "warning": "Call poison control or emergency services immediately."
+  },
+
+  "seizure": {
+    "title": "Seizure",
+    "category": "emergency",
+    "steps": [
+      "Stay calm and time the seizure",
+      "Protect the person from injury",
+      "Clear nearby hard or sharp objects",
+      "Do not restrain or put anything in their mouth",
+      "Turn the person on their side after shaking stops",
+      "Stay with them until they are fully awake"
+    ],
+    "warning": "Call an ambulance if the seizure lasts more than 5 minutes, repeats, or this is the first seizure."
+  },
+
+  "fainting": {
+    "title": "Fainting",
+    "category": "emergency",
+    "steps": [
+      "Lay the person flat on their back",
+      "Raise their legs slightly",
+      "Loosen tight clothing",
+      "Check breathing",
+      "Keep them comfortable",
+      "If they do not wake up quickly, call emergency services"
+    ],
+    "warning": "Seek medical help if fainting is sudden or repeated."
+  },
+
+  "asthmaAttack": {
+    "title": "Asthma Attack",
+    "category": "emergency",
+    "steps": [
+      "Help the person sit upright",
+      "Help them use their inhaler",
+      "Loosen tight clothing",
+      "Encourage slow, steady breathing",
+      "If no improvement, call emergency services",
+      "Stay with them until help arrives"
+    ],
+    "warning": "Call emergency services if breathing becomes very difficult or the inhaler does not help."
+  },
+
+  "electricShock": {
+    "title": "Electric Shock",
+    "category": "emergency",
+    "steps": [
+      "Do not touch the person until the power source is turned off",
+      "Turn off the electricity if possible",
+      "Call emergency services immediately",
+      "Check for breathing and pulse",
+      "If not breathing, begin CPR",
+      "Treat burns if present",
+      "Keep the person warm and still"
+    ],
+    "warning": "Never touch a person who is still in contact with electricity."
+  },
+
+  "drowning": {
+    "title": "Drowning",
+    "category": "emergency",
+    "steps": [
+      "Call for emergency help",
+      "Remove the person from water if it is safe",
+      "Check for breathing",
+      "If not breathing, start CPR",
+      "Remove wet clothing and keep them warm",
+      "Monitor until help arrives"
+    ],
+    "warning": "Do not put yourself in danger while rescuing."
+  },
+
+  "heatStroke": {
+    "title": "Heat Stroke",
+    "category": "emergency",
+    "steps": [
+      "Move the person to a cool place",
+      "Loosen or remove excess clothing",
+      "Cool the body with cool cloths or water",
+      "Fan the person to reduce body temperature",
+      "Give small sips of water if conscious",
+      "Call emergency services immediately"
+    ],
+    "warning": "Heat stroke is life-threatening. Get medical help immediately."
+  },
+
+  "hypothermia": {
+    "title": "Hypothermia",
+    "category": "emergency",
+    "steps": [
+      "Move the person to a warm place",
+      "Remove wet clothing",
+      "Wrap in dry blankets or clothes",
+      "Warm the body slowly",
+      "Give warm drinks if conscious",
+      "Call emergency services"
+    ],
+    "warning": "Do not rub the body vigorously or give alcohol."
+  },
+
+  "cutsAndWounds": {
+    "title": "Cuts and Wounds",
+    "category": "wounds",
+    "steps": [
+      "Wash your hands",
+      "Stop the bleeding with gentle pressure",
+      "Clean the wound with clean water",
+      "Apply antiseptic if available",
+      "Cover with a clean bandage",
+      "Change dressing daily"
+    ],
+    "warning": "Seek medical care for deep or heavily bleeding wounds."
+  },
+
+  "sprain": {
+    "title": "Sprain",
+    "category": "injury",
+    "steps": [
+      "Rest the injured area",
+      "Apply ice for 15–20 minutes",
+      "Compress with an elastic bandage",
+      "Elevate the injured part",
+      "Avoid using the joint until pain reduces",
+      "See a doctor if pain is severe"
+    ],
+    "warning": "Do not massage or apply heat in the first 24 hours."
+  },
+
+  "noseBleed": {
+    "title": "Nose Bleed",
+    "category": "emergency",
+    "steps": [
+      "Sit the person upright and lean forward",
+      "Pinch the soft part of the nose",
+      "Breathe through the mouth",
+      "Hold pressure for 10 minutes",
+      "Apply a cold compress to the nose",
+      "If bleeding continues, seek medical help"
+    ],
+    "warning": "Do not tilt the head backward."
+  },
+
+  "eyeInjury": {
+    "title": "Eye Injury",
+    "category": "injury",
+    "steps": [
+      "Do not rub the eye",
+      "Rinse the eye with clean water if possible",
+      "Do not remove objects stuck in the eye",
+      "Cover the eye with a clean cloth",
+      "Seek medical attention immediately"
+    ],
+    "warning": "Eye injuries can cause permanent damage if not treated properly."
+  },
+
+  "headInjury": {
+    "title": "Head Injury",
+    "category": "emergency",
+    "steps": [
+      "Keep the person still and calm",
+      "Check for bleeding and apply gentle pressure if needed",
+      "Do not move the neck or head unnecessarily",
+      "Watch for vomiting, confusion, or sleepiness",
+      "Call emergency services if symptoms are serious"
+    ],
+    "warning": "Loss of consciousness or confusion needs urgent medical care."
+  },
+
+  "chestPain": {
+    "title": "Chest Pain",
+    "category": "emergency",
+    "steps": [
+      "Stop any activity and rest",
+      "Loosen tight clothing",
+      "Call emergency services immediately",
+      "Help the person sit in a comfortable position",
+      "If prescribed, help them take their medicine",
+      "Stay with them until help arrives"
+    ],
+    "warning": "Chest pain may be a sign of heart attack. Treat as emergency."
+  },
+
+  "vomiting": {
+    "title": "Vomiting",
+    "category": "general",
+    "steps": [
+      "Help the person sit or lie on their side",
+      "Give small sips of water or ORS",
+      "Avoid solid food until vomiting stops",
+      "Keep the person rested",
+      "Watch for signs of dehydration"
+    ],
+    "warning": "Seek medical help if vomiting is severe or persistent."
+  },
+
+  "dehydration": {
+    "title": "Dehydration",
+    "category": "general",
+    "steps": [
+      "Give small, frequent sips of water or ORS",
+      "Move the person to a cool place",
+      "Loosen tight clothing",
+      "Avoid heavy activity",
+      "Monitor urine output and alertness",
+      "Seek medical help if condition worsens"
+    ],
+    "warning": "Severe dehydration can be dangerous, especially in children and elderly."
+  },
+
+  "dogBite": {
+    "title": "Dog Bite",
+    "category": "wounds",
+    "steps": [
+      "Wash the wound with soap and clean water",
+      "Stop bleeding by applying gentle pressure",
+      "Apply antiseptic if available",
+      "Cover with a clean bandage",
+      "Seek medical care for deep wounds",
+      "Check if rabies vaccination is needed"
+    ],
+    "warning": "All animal bites should be checked by a doctor due to infection risk."
+  },
+
+  "insectBite": {
+    "title": "Insect Bite or Sting",
+    "category": "wounds",
+    "steps": [
+      "Move away from the insect",
+      "Remove stinger if present",
+      "Wash the area with soap and water",
+      "Apply cold compress to reduce swelling",
+      "Apply anti-itch cream if available",
+      "Watch for allergic reaction"
+    ],
+    "warning": "Get emergency help if there is difficulty breathing or swelling of face/lips."
+  },
+
+  "allergicReaction": {
+    "title": "Allergic Reaction",
+    "category": "emergency",
+    "steps": [
+      "Remove the allergen if possible",
+      "Help the person sit or lie down",
+      "Loosen tight clothing",
+      "Give antihistamine if prescribed",
+      "Use epinephrine auto-injector if available",
+      "Call emergency services immediately"
+    ],
+    "warning": "Severe allergy (anaphylaxis) is life-threatening. Call emergency services."
+  },
+
+  "lowBloodSugar": {
+    "title": "Low Blood Sugar (Hypoglycemia)",
+    "category": "emergency",
+    "steps": [
+      "Check blood sugar if possible",
+      "Give sugar, glucose tablets, or sweet juice",
+      "Wait 10–15 minutes and recheck symptoms",
+      "Give a small snack if the person improves",
+      "If unconscious, do not give food or drink",
+      "Call emergency services if not improving"
+    ],
+    "warning": "Unconscious person needs urgent medical care."
+  },
+
+  "highBloodSugar": {
+    "title": "High Blood Sugar (Hyperglycemia)",
+    "category": "emergency",
+    "steps": [
+      "Check blood sugar if possible",
+      "Encourage the person to drink water",
+      "Help them take prescribed medication or insulin",
+      "Let them rest",
+      "Watch for symptoms like confusion or vomiting",
+      "Seek medical help if symptoms worsen"
+    ],
+    "warning": "Very high blood sugar can be dangerous and needs medical care."
+  },
+
+  "panicAttack": {
+    "title": "Panic Attack",
+    "category": "mentalhealth",
+    "steps": [
+      "Stay calm and reassure the person",
+      "Help them sit in a quiet place",
+      "Encourage slow, deep breathing",
+      "Ask them to focus on something around them",
+      "Stay with them until symptoms reduce",
+      "Seek medical help if attacks are frequent"
+    ],
+    "warning": "Chest pain or severe symptoms should be checked by a doctor."
+  },
+
+  "foodPoisoning": {
+    "title": "Food Poisoning",
+    "category": "general",
+    "steps": [
+      "Give small sips of water or ORS",
+      "Let the person rest",
+      "Avoid solid food for some time",
+      "Watch for signs of dehydration",
+      "Maintain hygiene to avoid spread",
+      "See a doctor if symptoms are severe"
+    ],
+    "warning": "High fever, blood in stool, or severe vomiting needs medical care."
+  },
+
+  "diarrhea": {
+    "title": "Diarrhea",
+    "category": "general",
+    "steps": [
+      "Give ORS or plenty of fluids",
+      "Continue light food if tolerated",
+      "Wash hands frequently",
+      "Avoid oily or spicy foods",
+      "Watch for signs of dehydration",
+      "See a doctor if it lasts more than 2 days"
+    ],
+    "warning": "Children and elderly can get dehydrated quickly."
+  },
+
+  "earInjury": {
+    "title": "Ear Injury",
+    "category": "injury",
+    "steps": [
+      "Do not insert anything into the ear",
+      "If bleeding, apply gentle pressure outside",
+      "Keep the person calm and still",
+      "Do not try to remove stuck objects",
+      "Seek medical attention"
+    ],
+    "warning": "Ear injuries can affect hearing. Always get medical help."
+  },
+
+  "toothInjury": {
+    "title": "Tooth Injury",
+    "category": "injury",
+    "steps": [
+      "Rinse mouth gently with clean water",
+      "If tooth is broken, save the pieces",
+      "Apply cold compress to reduce swelling",
+      "If tooth is knocked out, keep it in milk or clean water",
+      "Go to a dentist immediately"
+    ],
+    "warning": "Quick treatment can save the tooth."
+  },
+
+  "burningEyes": {
+    "title": "Chemical in Eyes",
+    "category": "emergency",
+    "steps": [
+      "Do not rub the eyes",
+      "Rinse eyes with clean running water for at least 15 minutes",
+      "Remove contact lenses if present",
+      "Cover eyes with a clean cloth",
+      "Seek medical help immediately"
+    ],
+    "warning": "Chemical eye injuries are emergencies."
+  },
+
+  "backPain": {
+    "title": "Sudden Back Pain",
+    "category": "injury",
+    "steps": [
+      "Help the person rest in a comfortable position",
+      "Apply cold or warm compress as needed",
+      "Avoid sudden movements",
+      "Give pain relief medicine if prescribed",
+      "See a doctor if pain is severe or persistent"
+    ],
+    "warning": "Back pain with weakness or numbness needs urgent medical care."
+  },
+
+  "sunburn": {
+    "title": "Sunburn",
+    "category": "general",
+    "steps": [
+      "Move out of the sun",
+      "Cool the skin with cool water or wet cloth",
+      "Apply soothing lotion or aloe vera",
+      "Drink plenty of water",
+      "Avoid further sun exposure",
+      "See a doctor if blisters or fever appear"
+    ],
+    "warning": "Severe sunburn can cause dehydration and infection."
+  },
+
+  "heatCramps": {
+    "title": "Heat Cramps",
+    "category": "general",
+    "steps": [
+      "Stop activity and rest",
+      "Move to a cool place",
+      "Gently stretch the affected muscle",
+      "Drink water or ORS",
+      "Apply light massage",
+      "Do not return to hard activity immediately"
+    ],
+    "warning": "Heat cramps can be an early sign of heat illness."
+  },
+
+  "commonCold": {
+    "title": "Common Cold",
+    "category": "general",
+    "steps": [
+      "Rest as much as possible",
+      "Drink plenty of fluids",
+      "Use warm salt water gargle for sore throat",
+      "Use steam inhalation if helpful",
+      "Take medicine for fever or pain if needed",
+      "See a doctor if symptoms worsen"
+    ],
+    "warning": "Seek medical help if high fever or breathing difficulty occurs."
+  },
+
+  "soreThroat": {
+    "title": "Sore Throat",
+    "category": "general",
+    "steps": [
+      "Drink warm fluids",
+      "Gargle with warm salt water",
+      "Rest your voice",
+      "Avoid smoke and cold air",
+      "Use lozenges if needed",
+      "See a doctor if pain is severe or lasts long"
+    ],
+    "warning": "High fever or difficulty swallowing needs medical check."
+  },
+
+  "minorBurns": {
+    "title": "Minor Burns",
+    "category": "burns",
+    "steps": [
+      "Cool the burn under running water for 10 minutes",
+      "Gently clean the area",
+      "Cover with a clean, non-stick dressing",
+      "Do not break blisters",
+      "Avoid applying butter or toothpaste",
+      "Watch for signs of infection"
+    ],
+    "warning": "If burn is large or deep, seek medical care."
+  },
+
+  "blister": {
+    "title": "Blister",
+    "category": "wounds",
+    "steps": [
+      "Do not burst the blister",
+      "Wash the area gently",
+      "Cover with a clean bandage",
+      "Keep the area clean and dry",
+      "If blister breaks, clean and apply antiseptic",
+      "Watch for infection"
+    ],
+    "warning": "See a doctor if blister shows signs of infection."
+  },
+
+  "motionSickness": {
+    "title": "Motion Sickness",
+    "category": "general",
+    "steps": [
+      "Sit facing forward and look at the horizon",
+      "Get fresh air if possible",
+      "Avoid reading or using phone",
+      "Eat light food",
+      "Drink small sips of water",
+      "Rest until feeling better"
+    ],
+    "warning": "Persistent vomiting needs medical attention."
+  },
+
+  "noseInjury": {
+    "title": "Nose Injury",
+    "category": "injury",
+    "steps": [
+      "Sit upright and lean forward",
+      "Apply cold compress to reduce swelling",
+      "If bleeding, pinch the nose gently",
+      "Avoid blowing the nose",
+      "Seek medical care if nose looks deformed or pain is severe"
+    ],
+    "warning": "Severe pain or crooked nose may mean fracture."
+  },
+
+  "splinter": {
+    "title": "Splinter Removal",
+    "category": "wounds",
+    "steps": [
+      "Wash your hands and clean the area",
+      "Use clean tweezers to remove the splinter",
+      "Pull it out gently in the same direction it entered",
+      "Clean the area again",
+      "Apply antiseptic and bandage",
+      "Watch for signs of infection"
+    ],
+    "warning": "If splinter is deep or cannot be removed, see a doctor."
+  },
+
+  "shock": {
+    "title": "Shock (Medical)",
+    "category": "emergency",
+    "steps": [
+      "Call emergency services immediately",
+      "Lay the person down and raise legs slightly",
+      "Keep the person warm and comfortable",
+      "Loosen tight clothing",
+      "Do not give food or drink",
+      "Monitor breathing and pulse"
+    ],
+    "warning": "Shock is life-threatening and needs urgent medical care."
+  }
+}

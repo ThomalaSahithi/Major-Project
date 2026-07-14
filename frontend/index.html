@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthAware+ - Complete Health Assistant</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">HealthAware+</div>
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Authentication Page -->
+    <div class="auth-page" id="authPage">
+        <div class="auth-bg-pattern"></div>
+        <div class="auth-container" id="authContainer">
+            <!-- Login Form -->
+            <div class="auth-form-container active" id="loginForm">
+                <div class="auth-header">
+                    <div class="auth-logo">HealthAware+</div>
+                    <p class="auth-subtitle" data-i18n="auth.loginSubtitle">Welcome back! Please login to your account</p>
+                </div>
+                
+                <div class="error-message" id="loginError"></div>
+                <div class="success-message" id="loginSuccess"></div>
+                
+                <form id="loginFormEl" onsubmit="event.preventDefault(); window.login()">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.email">Email</label>
+                        <input type="email" class="form-input" id="loginEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.password">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" class="form-input" id="loginPassword" required>
+                            <button type="button" class="password-toggle" onclick="window.togglePassword('loginPassword')">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Forgot Password Link -->
+                    <div class="form-group text-right">
+                        <a class="auth-link-small" onclick="window.showForgotPassword()" data-i18n="auth.forgotPassword">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" data-i18n="auth.login">Login</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p data-i18n="auth.noAccount">Don't have an account?</p>
+                    <a class="auth-link" onclick="window.showSignup()" data-i18n="auth.signup">Sign Up</a>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-form-container" id="signupForm">
+                <div class="auth-header">
+                    <div class="auth-logo">HealthAware+</div>
+                    <p class="auth-subtitle" data-i18n="auth.signupSubtitle">Create your account to get started</p>
+                </div>
+                
+                <div class="error-message" id="signupError"></div>
+                <div class="success-message" id="signupSuccess"></div>
+                
+                <form id="signupFormEl" onsubmit="event.preventDefault(); window.signup()">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.fullName">Full Name</label>
+                        <input type="text" class="form-input" id="signupName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.email">Email</label>
+                        <input type="email" class="form-input" id="signupEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.phone">Phone Number</label>
+                        <input type="tel" class="form-input" id="signupPhone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.password">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" class="form-input" id="signupPassword" required>
+                            <button type="button" class="password-toggle" onclick="window.togglePassword('signupPassword')">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="auth.confirmPassword">Confirm Password</label>
+                        <div class="password-input-container">
+                            <input type="password" class="form-input" id="signupConfirmPassword" required>
+                            <button type="button" class="password-toggle" onclick="window.togglePassword('signupConfirmPassword')">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" data-i18n="auth.signup">Sign Up</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p data-i18n="auth.haveAccount">Already have an account?</p>
+                    <a class="auth-link" onclick="window.showLogin()" data-i18n="auth.login">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="window.closeForgotPasswordModal()">&times;</span>
+            <h2 data-i18n="auth.forgotPassword">Forgot Password</h2>
+            
+            <div id="forgotPasswordStep1">
+                <p data-i18n="auth.enterEmail">Enter your email address to reset your password</p>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="auth.email">Email</label>
+                    <input type="email" class="form-input" id="resetEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="auth.securityQuestion">Security Question</label>
+                    <select class="form-input" id="securityQuestion">
+                        <option value="pet" data-i18n="auth.questionPet">What was your first pet's name?</option>
+                        <option value="school" data-i18n="auth.questionSchool">What was your first school's name?</option>
+                        <option value="mother" data-i18n="auth.questionMother">What is your mother's maiden name?</option>
+                        <option value="city" data-i18n="auth.questionCity">What city were you born in?</option>
+                        <option value="movie" data-i18n="auth.questionMovie">What is your favorite movie?</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="auth.securityAnswer">Answer</label>
+                    <input type="text" class="form-input" id="securityAnswer" placeholder="Enter your answer">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="auth-btn" onclick="window.verifySecurity()" style="flex: 2;" data-i18n="auth.verify">Verify</button>
+                    <button class="auth-btn" onclick="window.sendOtp()" style="flex: 1; background: var(--secondary);" data-i18n="auth.sendOtp">Send OTP</button>
+                </div>
+            </div>
+            
+            <div id="forgotPasswordStep2" style="display: none;">
+                <p data-i18n="auth.enterNewPassword">Enter your new password</p>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="auth.newPassword">New Password</label>
+                    <div class="password-input-container">
+                        <input type="password" class="form-input" id="newPassword" required>
+                        <button type="button" class="password-toggle" onclick="window.togglePassword('newPassword')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="auth.confirmNewPassword">Confirm New Password</label>
+                    <div class="password-input-container">
+                        <input type="password" class="form-input" id="confirmNewPassword" required>
+                        <button type="button" class="password-toggle" onclick="window.togglePassword('confirmNewPassword')">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="auth-btn" onclick="window.resetPassword()" data-i18n="auth.resetPassword">Reset Password</button>
+            </div>
+            
+            <div id="forgotPasswordStep3" style="display: none; text-align: center;">
+                <i class="fas fa-check-circle" style="font-size: 48px; color: var(--success); margin: 20px 0;"></i>
+                <h3 data-i18n="auth.passwordResetSuccess">Password Reset Successful!</h3>
+                <p data-i18n="auth.loginWithNewPassword">You can now login with your new password.</p>
+                <button class="auth-btn" onclick="window.closeForgotPasswordModal()" data-i18n="auth.close">Close</button>
+            </div>
+            
+            <div class="auth-footer">
+                <a class="auth-link" onclick="window.closeForgotPasswordModal(); window.showLogin()" data-i18n="auth.backToLogin">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div class="modal" id="otpModal">
+        <div class="modal-content" style="max-width: 350px;">
+            <span class="close" onclick="window.closeOtpModal()">&times;</span>
+            <h2 data-i18n="auth.otpVerification">OTP Verification</h2>
+            <p data-i18n="auth.enterOtp">Enter the 6-digit OTP sent to your email</p>
+            <div class="otp-input-container">
+                <input type="text" class="otp-input" id="otp1" maxlength="1" onkeyup="window.moveToNext(this, 'otp2')">
+                <input type="text" class="otp-input" id="otp2" maxlength="1" onkeyup="window.moveToNext(this, 'otp3')">
+                <input type="text" class="otp-input" id="otp3" maxlength="1" onkeyup="window.moveToNext(this, 'otp4')">
+                <input type="text" class="otp-input" id="otp4" maxlength="1" onkeyup="window.moveToNext(this, 'otp5')">
+                <input type="text" class="otp-input" id="otp5" maxlength="1" onkeyup="window.moveToNext(this, 'otp6')">
+                <input type="text" class="otp-input" id="otp6" maxlength="1">
+            </div>
+            <button class="auth-btn" onclick="window.verifyOtp()" data-i18n="auth.verify">Verify</button>
+            <p class="resend-otp">
+                <span data-i18n="auth.didntReceive">Didn't receive OTP?</span>
+                <a href="#" onclick="window.resendOtp(); return false;" data-i18n="auth.resend">Resend</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="main-app" id="mainApp">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <div class="header-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    HealthAware+
+                </div>
+                
+                <nav class="header-nav">
+                    <ul class="nav-links">
+                        <li><a href="#" class="nav-link active" onclick="window.changePage('home'); return false;" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('diseases'); return false;" data-i18n="nav.diseases">Diseases</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('videos'); return false;" data-i18n="nav.videos">Videos</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('hospitals'); return false;" data-i18n="nav.hospitals">Hospitals</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('chatbot'); return false;" data-i18n="nav.chatbot">AI Chatbot</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('firstaid'); return false;" data-i18n="nav.firstaid">First Aid</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('doctors'); return false;" data-i18n="nav.doctors">Doctors</a></li>
+                        <li><a href="#" class="nav-link" onclick="window.changePage('emergency'); return false;" data-i18n="nav.emergency">Emergency</a></li>
+                    </ul>
+                    
+                    <div class="header-actions">
+                        <select class="language-selector" id="languageSelector" onchange="window.changeLanguage(this.value)">
+                            <option value="en">🇬🇧 English</option>
+                            <option value="hi">🇮🇳 हिंदी (Hindi)</option>
+                            <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+                            <option value="mr">🇮🇳 मराठी (Marathi)</option>
+                            <option value="or">🇮🇳 ଓଡ଼ିଆ (Odia)</option>
+                            <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+                        </select>
+                        
+                        <div class="user-profile" onclick="window.toggleUserMenu()">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <span class="user-name" id="userName">User</span>
+                        </div>
+                        
+                        <button class="logout-btn" onclick="window.logout()" data-i18n="auth.logout">Logout</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- SOS Emergency Button (Floating) -->
+            <button class="sos-button" onclick="window.openEmergencyPanel()">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span data-i18n="emergency.sos">🚨 SOS EMERGENCY</span>
+            </button>
+
+            <!-- Home Page -->
+            <div class="page active" id="homePage">
+                <div class="welcome-hero">
+                    <h1 data-i18n="home.welcome">Welcome to HealthAware+</h1>
+                    <p data-i18n="home.subtitle">Your Complete Health Assistant Platform</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-disease"></i>
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label" data-i18n="home.stats.diseases">Diseases</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-kit-medical"></i>
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label" data-i18n="home.stats.firstaid">First Aid</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-video"></i>
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label" data-i18n="home.stats.videos">Videos</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-md"></i>
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label" data-i18n="home.stats.doctors">Doctors</div>
+                    </div>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card" onclick="window.changePage('diseases')">
+                        <i class="fas fa-disease"></i>
+                        <h3 data-i18n="home.features.diseases">Disease Information</h3>
+                        <p data-i18n="home.features.diseasesDesc">Search and learn about 100+ diseases</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.changePage('videos')">
+                        <i class="fas fa-video"></i>
+                        <h3 data-i18n="home.features.videos">Video Tutorials</h3>
+                        <p data-i18n="home.features.videosDesc">Watch 50+ health awareness videos</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.changePage('hospitals')">
+                        <i class="fas fa-hospital"></i>
+                        <h3 data-i18n="home.features.hospitals">Nearby Hospitals</h3>
+                        <p data-i18n="home.features.hospitalsDesc">Find hospitals near you</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.changePage('chatbot')">
+                        <i class="fas fa-robot"></i>
+                        <h3 data-i18n="home.features.chatbot">AI Health Assistant</h3>
+                        <p data-i18n="home.features.chatbotDesc">Get instant health advice</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.changePage('firstaid')">
+                        <i class="fas fa-kit-medical"></i>
+                        <h3 data-i18n="home.features.firstaid">First Aid</h3>
+                        <p data-i18n="home.features.firstaidDesc">50+ first aid procedures</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.changePage('doctors')">
+                        <i class="fas fa-user-md"></i>
+                        <h3 data-i18n="home.features.doctors">Consult Doctors</h3>
+                        <p data-i18n="home.features.doctorsDesc">Connect with 20+ specialists</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.changePage('emergency')">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3 data-i18n="home.features.emergency">Emergency</h3>
+                        <p data-i18n="home.features.emergencyDesc">All emergency contacts in one place</p>
+                    </div>
+                    
+                    <div class="feature-card" onclick="window.openHealthTracker()">
+                        <i class="fas fa-heart"></i>
+                        <h3 data-i18n="home.features.tracker">Health Tracker</h3>
+                        <p data-i18n="home.features.trackerDesc">Track your vitals and symptoms</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diseases Page -->
+            <div class="page" id="diseasesPage">
+                <h2 class="page-title" data-i18n="diseases.title">Disease Information (100+ Diseases)</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="diseaseSearch" data-i18n-placeholder="diseases.searchPlaceholder" placeholder="Search diseases..." onkeyup="window.searchDiseases()">
+                    <button class="search-btn" onclick="window.searchDiseases()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="category-filters" id="diseaseFilters">
+                    <button class="category-filter active" onclick="window.filterDiseases('all')" data-i18n="diseases.all">All</button>
+                    <button class="category-filter" onclick="window.filterDiseases('infectious')" data-i18n="diseases.infectious">Infectious</button>
+                    <button class="category-filter" onclick="window.filterDiseases('chronic')" data-i18n="diseases.chronic">Chronic</button>
+                    <button class="category-filter" onclick="window.filterDiseases('cardiovascular')" data-i18n="diseases.cardiovascular">Cardiovascular</button>
+                    <button class="category-filter" onclick="window.filterDiseases('respiratory')" data-i18n="diseases.respiratory">Respiratory</button>
+                    <button class="category-filter" onclick="window.filterDiseases('neurological')" data-i18n="diseases.neurological">Neurological</button>
+                    <button class="category-filter" onclick="window.filterDiseases('digestive')" data-i18n="diseases.digestive">Digestive</button>
+                    <button class="category-filter" onclick="window.filterDiseases('skin')" data-i18n="diseases.skin">Skin</button>
+                </div>
+                
+                <div class="diseases-grid" id="diseasesGrid">
+                    <!-- Diseases will be loaded here dynamically -->
+                </div>
+                
+                <!-- Disease Detail Modal -->
+                <div class="modal" id="diseaseModal">
+                    <div class="modal-content modal-lg">
+                        <span class="close" onclick="window.closeModal()">&times;</span>
+                        <div id="diseaseDetail"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Page -->
+            <div class="page" id="videosPage">
+                <h2 class="page-title" data-i18n="videos.title">Health Videos (50+ Videos)</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="videoSearch" data-i18n-placeholder="videos.searchPlaceholder" placeholder="Search videos..." onkeyup="window.searchVideos()">
+                    <button class="search-btn" onclick="window.searchVideos()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="category-filters" id="videoFilters">
+                    <button class="category-filter active" onclick="window.filterVideos('all')">All</button>
+                    <button class="category-filter" onclick="window.filterVideos('firstaid')">First Aid</button>
+                    <button class="category-filter" onclick="window.filterVideos('diseases')">Diseases</button>
+                    <button class="category-filter" onclick="window.filterVideos('fitness')">Fitness</button>
+                    <button class="category-filter" onclick="window.filterVideos('nutrition')">Nutrition</button>
+                    <button class="category-filter" onclick="window.filterVideos('mentalhealth')">Mental Health</button>
+                </div>
+                
+                <div class="videos-grid" id="videosGrid">
+                    <!-- Videos will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- Hospitals Page -->
+            <div class="page" id="hospitalsPage">
+                <h2 class="page-title" data-i18n="hospitals.title">Nearby Hospitals</h2>
+                
+                <div class="map-controls">
+                    <button class="map-btn" onclick="window.findNearbyHospitals()">
+                        <i class="fas fa-location-dot"></i> <span data-i18n="hospitals.findNearby">Find Hospitals Near Me</span>
+                    </button>
+                </div>
+                
+                <div id="hospitalMap" style="height: 400px; margin-bottom: 20px;"></div>
+                
+                <div class="hospitals-list" id="hospitalsList">
+                    <!-- Hospitals will be listed here -->
+                </div>
+            </div>
+
+            <!-- Chatbot Page -->
+             <div id="predictionResult"></div>
+            <div class="page" id="chatbotPage">
+                <h2 class="page-title" data-i18n="chatbot.title">AI Health Assistant</h2>
+                
+                <div class="chat-controls">
+                    <button class="chat-control-btn" onclick="window.clearChatHistory()">
+                        <i class="fas fa-trash"></i> <span data-i18n="chatbot.clear">Clear History</span>
+                    </button>
+                    <button class="chat-control-btn" onclick="window.exportChatHistory()">
+                        <i class="fas fa-download"></i> <span data-i18n="chatbot.export">Export Chat</span>
+                    </button>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="bot-message">
+                            <i class="fas fa-robot"></i>
+                            <div class="message-content" data-i18n="chatbot.welcome">Hello! I'm your AI health assistant. I can help with symptoms, diseases, first aid, and general health advice. How can I help you today?</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" data-i18n-placeholder="chatbot.placeholder" placeholder="Describe your symptoms or ask a question..." onkeypress="window.handleChatKeyPress(event)">
+                        <button class="chat-send-btn" onclick="window.sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- First Aid Page -->
+            <div class="page" id="firstaidPage">
+                <h2 class="page-title" data-i18n="firstaid.title">First Aid Procedures (50+ Procedures)</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="firstAidSearch" data-i18n-placeholder="firstaid.searchPlaceholder" placeholder="Search first aid procedures..." onkeyup="window.searchFirstAid()">
+                    <button class="search-btn" onclick="window.searchFirstAid()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="category-filters" id="firstAidFilters">
+                    <button class="category-filter active" onclick="window.filterFirstAid('all')">All</button>
+                    <button class="category-filter" onclick="window.filterFirstAid('emergency')">Emergency</button>
+                    <button class="category-filter" onclick="window.filterFirstAid('wounds')">Wounds</button>
+                    <button class="category-filter" onclick="window.filterFirstAid('burns')">Burns</button>
+                    <button class="category-filter" onclick="window.filterFirstAid('choking')">Choking</button>
+                    <button class="category-filter" onclick="window.filterFirstAid('cpr')">CPR</button>
+                </div>
+                
+                <div class="firstaid-grid" id="firstaidGrid">
+                    <!-- First aid cards will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Doctors Page -->
+            <div class="page" id="doctorsPage">
+                <h2 class="page-title" data-i18n="doctors.title">Consult Doctors (20+ Specialists)</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="doctorSearch" data-i18n-placeholder="doctors.searchPlaceholder" placeholder="Search by name or specialty..." onkeyup="window.searchDoctors()">
+                    <button class="search-btn" onclick="window.searchDoctors()"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="category-filters" id="doctorFilters">
+                    <button class="category-filter active" onclick="window.filterDoctors('all')">All</button>
+                    <button class="category-filter" onclick="window.filterDoctors('general')">General</button>
+                    <button class="category-filter" onclick="window.filterDoctors('cardiologist')">Cardiologist</button>
+                    <button class="category-filter" onclick="window.filterDoctors('neurologist')">Neurologist</button>
+                    <button class="category-filter" onclick="window.filterDoctors('pediatrician')">Pediatrician</button>
+                    <button class="category-filter" onclick="window.filterDoctors('dermatologist')">Dermatologist</button>
+                </div>
+                
+                <div class="doctors-grid" id="doctorsGrid">
+                    <!-- Doctors will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Emergency Page -->
+            <div class="page" id="emergencyPage">
+                <h2 class="page-title" data-i18n="emergency.title">Emergency Contacts</h2>
+                
+                <div class="emergency-banner">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p data-i18n="emergency.instruction">In case of emergency, call the appropriate number immediately</p>
+                </div>
+                
+                <div class="emergency-quick-dial">
+                    <h3 data-i18n="emergency.quickDial">Quick Dial</h3>
+                    <div class="quick-dial-buttons">
+                        <button class="quick-dial ambulance" onclick="window.callNumber('102')">
+                            <i class="fas fa-ambulance"></i> 102
+                            <span data-i18n="emergency.ambulance">Ambulance</span>
+                        </button>
+                        <button class="quick-dial police" onclick="window.callNumber('100')">
+                            <i class="fas fa-shield-alt"></i> 100
+                            <span data-i18n="emergency.police">Police</span>
+                        </button>
+                        <button class="quick-dial fire" onclick="window.callNumber('101')">
+                            <i class="fas fa-fire-extinguisher"></i> 101
+                            <span data-i18n="emergency.fire">Fire</span>
+                        </button>
+                        <button class="quick-dial women" onclick="window.callNumber('1091')">
+                            <i class="fas fa-female"></i> 1091
+                            <span data-i18n="emergency.women">Women</span>
+                        </button>
+                        <button class="quick-dial child" onclick="window.callNumber('1098')">
+                            <i class="fas fa-child"></i> 1098
+                            <span data-i18n="emergency.child">Child</span>
+                        </button>
+                        <button class="quick-dial poison" onclick="window.callNumber('1066')">
+                            <i class="fas fa-skull-crossbones"></i> 1066
+                            <span data-i18n="emergency.poison">Poison</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="emergency-grid" id="emergencyGrid">
+                    <!-- Emergency contacts will be loaded here -->
+                </div>
+                
+                <div class="emergency-location">
+                    <h3 data-i18n="emergency.shareLocation">Share Your Location</h3>
+                    <button class="emergency-location-btn" onclick="window.shareLocation()">
+                        <i class="fas fa-share-alt"></i> <span data-i18n="emergency.share">Share Location with Emergency Services</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Emergency Panel (Quick Access) -->
+    <div class="emergency-panel" id="emergencyPanel">
+        <div class="emergency-panel-header">
+            <h3 data-i18n="emergency.quickAccess">🚨 EMERGENCY QUICK ACCESS</h3>
+            <button class="close-panel" onclick="window.closeEmergencyPanel()">&times;</button>
+        </div>
+        <div class="emergency-panel-content" id="emergencyPanelContent">
+            <!-- Emergency contacts will be loaded here -->
+        </div>
+        <div class="emergency-panel-footer">
+            <button class="emergency-panel-btn" onclick="window.shareLocation()">
+                <i class="fas fa-location-dot"></i> Share Location
+            </button>
+        </div>
+    </div>
+
+    <!-- Health Tracker Modal -->
+    <div class="modal" id="trackerModal">
+        <div class="modal-content">
+            <span class="close" onclick="window.closeTrackerModal()">&times;</span>
+            <h2 data-i18n="tracker.title">Health Tracker</h2>
+            <div class="tracker-form">
+                <div class="form-group">
+                    <label data-i18n="tracker.bloodPressure">Blood Pressure</label>
+                    <input type="text" class="form-input" id="bpInput" placeholder="e.g., 120/80">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="tracker.heartRate">Heart Rate</label>
+                    <input type="number" class="form-input" id="hrInput" placeholder="e.g., 72">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="tracker.temperature">Temperature</label>
+                    <input type="number" step="0.1" class="form-input" id="tempInput" placeholder="e.g., 98.6">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="tracker.weight">Weight (kg)</label>
+                    <input type="number" step="0.1" class="form-input" id="weightInput" placeholder="e.g., 70">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="tracker.symptoms">Symptoms</label>
+                    <textarea class="form-input" id="symptomsInput" rows="3" placeholder="Describe any symptoms..."></textarea>
+                </div>
+                <button class="auth-btn" onclick="window.saveHealthData()" data-i18n="tracker.save">Save Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content modal-lg">
+            <span class="close" onclick="window.closeProfileModal()">&times;</span>
+            <div id="profileContent"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/diseases.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/emergency.js"></script>
+    <script src="js/doctors.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
