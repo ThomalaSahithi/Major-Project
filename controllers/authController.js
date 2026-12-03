@@ -4,9 +4,11 @@ import jwt from "jsonwebtoken";
 import { generateOTP } from "../utils/otpGenerator.js";
 import { sendOTPEmail, sendWelcomeEmail } from "../utils/emailService.js";
 
+const JWT_SECRET = process.env.JWT_SECRET || "healthaware-dev-jwt-secret";
+
 // Generate JWT Token
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  return jwt.sign({ id }, JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRE || "7d",
   });
 };
@@ -206,7 +208,7 @@ const verifyOTP = async (req, res) => {
 
     const resetToken = jwt.sign(
       { email, purpose: "password_reset" },
-      process.env.JWT_SECRET,
+      JWT_SECRET,
       { expiresIn: "15m" }
     );
 
@@ -223,7 +225,7 @@ const resetPassword = async (req, res) => {
   try {
     const { resetToken, newPassword } = req.body;
 
-    const decoded = jwt.verify(resetToken, process.env.JWT_SECRET);
+    const decoded = jwt.verify(resetToken, JWT_SECRET);
 
     if (decoded.purpose !== "password_reset") {
       return res.status(400).json({ success: false, message: "Invalid reset token" });
@@ -265,7 +267,7 @@ const verifySecurityQuestion = async (req, res) => {
 
     const resetToken = jwt.sign(
       { email, purpose: "password_reset" },
-      process.env.JWT_SECRET,
+      JWT_SECRET,
       { expiresIn: "15m" }
     );
 

@@ -2,7 +2,7 @@
 const auth = {
     currentUser: JSON.parse(localStorage.getItem('currentUser')) || null,
     token: localStorage.getItem('token') || null,
-    API_URL: 'http://localhost:3000/api',
+    API_URL: '/api',
 
     async init() {
     console.log('Auth initializing...');

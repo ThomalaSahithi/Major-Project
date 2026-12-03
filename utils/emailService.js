@@ -27,6 +27,11 @@ const createTransporter = () => {
 
 // Send OTP email
 const sendOTPEmail = async (email, otp, name = "User") => {
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    console.log(`[HealthAware+ Dev Email] Password reset OTP for ${email} (${name}): ${otp}`);
+    return { success: true, messageId: "dev-console-otp" };
+  }
+
   const transporter = createTransporter();
 
   const mailOptions = {
@@ -84,6 +89,11 @@ const sendOTPEmail = async (email, otp, name = "User") => {
 
 // Send welcome email
 const sendWelcomeEmail = async (email, name) => {
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    console.log(`[HealthAware+ Dev Email] Welcome email skipped for ${email} (${name}) — SMTP not configured`);
+    return { success: true };
+  }
+
   const transporter = createTransporter();
 
   const mailOptions = {

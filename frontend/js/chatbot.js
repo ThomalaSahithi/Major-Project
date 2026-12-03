@@ -1277,7 +1277,7 @@ const TRANSLATIONS = {
 const Chatbot = {
     isTyping: false,
     mlReady: false,
-    mlApiUrl: 'http://127.0.0.1:5000', // ML API URL
+    mlApiUrl: '/api/ml', // ML API URL (same-origin Express backend)
     currentLanguage: 'en', // Default language
     initialized: false,   // Guard against double-init
 

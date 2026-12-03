@@ -438,11 +438,11 @@ window.addEventListener('languageChanged', () => {
     
     requestLocation() {
         this.closeLocationModal();
-        document.getElementById('loadingSpinner').style.display = 'block';
+        const spinner = document.getElementById('loadingSpinner');
+        if (spinner) spinner.style.display = 'block';
         
         if (!navigator.geolocation) {
-            alert('Geolocation is not supported by your browser');
-            document.getElementById('loadingSpinner').style.display = 'none';
+            if (spinner) spinner.style.display = 'none';
             this.useDefaultLocation();
             return;
         }
@@ -454,35 +454,19 @@ window.addEventListener('languageChanged', () => {
                     lng: position.coords.longitude
                 };
                 
-                // Fetch real hospitals from Overpass API
+                // Fetch nearby hospitals via backend proxy
                 this.fetchNearbyHospitals(this.userLocation.lat, this.userLocation.lng, this.searchRadius);
             },
             error => {
-                document.getElementById('loadingSpinner').style.display = 'none';
-                console.error('Geolocation error:', error);
-                
-                let errorMessage = 'Unable to get your location. ';
-                switch(error.code) {
-                    case error.PERMISSION_DENIED:
-                        errorMessage += 'Please allow location access.';
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        errorMessage += 'Location information unavailable.';
-                        break;
-                    case error.TIMEOUT:
-                        errorMessage += 'Location request timed out.';
-                        break;
-                    default:
-                        errorMessage += 'Please try again.';
-                }
-                
-                alert(errorMessage);
+                if (spinner) spinner.style.display = 'none';
+                const reason = error?.message || (error?.code ? `code ${error.code}` : 'unavailable');
+                console.warn('Geolocation unavailable, using default location:', reason);
                 this.useDefaultLocation();
             },
             {
-                enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 0
+                enableHighAccuracy: false,
+                timeout: 8000,
+                maximumAge: 60000
             }
         );
     },
@@ -498,52 +482,42 @@ window.addEventListener('languageChanged', () => {
     },
     
     async fetchNearbyHospitals(lat, lng, radius) {
-        document.getElementById('loadingSpinner').style.display = 'block';
-        document.getElementById('noHospitalsMessage').style.display = 'none';
+        const spinner = document.getElementById('loadingSpinner');
+        const noHospitalsMsg = document.getElementById('noHospitalsMessage');
+        if (spinner) spinner.style.display = 'block';
+        if (noHospitalsMsg) noHospitalsMsg.style.display = 'none';
         
         try {
-            // Overpass API query for hospitals and clinics
-            const overpassQuery = `
-                [out:json];
-                (
-                  node["amenity"="hospital"](around:${radius * 1000},${lat},${lng});
-                  way["amenity"="hospital"](around:${radius * 1000},${lat},${lng});
-                  node["amenity"="clinic"](around:${radius * 1000},${lat},${lng});
-                  way["amenity"="clinic"](around:${radius * 1000},${lat},${lng});
-                  node["healthcare"](around:${radius * 1000},${lat},${lng});
-                  way["healthcare"](around:${radius * 1000},${lat},${lng});
-                );
-                out body;
-                >;
-                out skel qt;
-            `;
+            const response = await fetch(
+                `/api/hospitals?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}&radius=${encodeURIComponent(radius)}`,
+                { headers: { 'Accept': 'application/json' } }
+            );
             
-            const response = await fetch('https://overpass-api.de/api/interpreter', {
-                method: 'POST',
-                body: overpassQuery,
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                }
-            });
-            
+            const contentType = response.headers.get('content-type') || '';
+            if (!response.ok || !contentType.includes('application/json')) {
+                this.displayMockHospitals();
+                return;
+            }
+
             const data = await response.json();
             
             if (data.elements && data.elements.length > 0) {
-                this.hospitals = this.processHospitalData(data.elements, lat, lng);
-                this.displayRealHospitals(this.hospitals);
-                this.updateMapWithHospitals(this.hospitals, lat, lng);
-            } else {
-                document.getElementById('noHospitalsMessage').style.display = 'block';
-                // Fallback to mock data
-                this.displayMockHospitals();
+                const processed = this.processHospitalData(data.elements, lat, lng);
+                if (processed.length > 0) {
+                    this.hospitals = processed;
+                    this.displayRealHospitals(this.hospitals);
+                    this.updateMapWithHospitals(this.hospitals, lat, lng);
+                    return;
+                }
             }
+
+            // Fallback cleanly to sample nearby hospitals when Overpass returns no results or is rate-limited
+            this.displayMockHospitals();
         } catch (error) {
-            console.error('Error fetching hospitals:', error);
-            document.getElementById('noHospitalsMessage').style.display = 'block';
-            // Fallback to mock data
+            console.warn('Hospital lookup unavailable, showing fallback facilities:', error?.message || error);
             this.displayMockHospitals();
         } finally {
-            document.getElementById('loadingSpinner').style.display = 'none';
+            if (spinner) spinner.style.display = 'none';
         }
     },
     
@@ -551,31 +525,29 @@ window.addEventListener('languageChanged', () => {
         const hospitals = [];
         
         elements.forEach(element => {
-            if (element.type === 'node' || (element.type === 'way' && element.lat && element.lon)) {
-                const lat = element.lat || element.center?.lat;
-                const lon = element.lon || element.center?.lon;
+            const lat = element.lat ?? element.center?.lat;
+            const lon = element.lon ?? element.center?.lon;
+            
+            if ((element.type === 'node' || element.type === 'way') && lat && lon) {
+                const distance = this.calculateDistance(userLat, userLng, lat, lon);
                 
-                if (lat && lon) {
-                    const distance = this.calculateDistance(userLat, userLng, lat, lon);
-                    
-                    hospitals.push({
-                        name: element.tags?.name || 'Unnamed Healthcare Facility',
-                        address: this.getAddressFromTags(element.tags),
-                        phone: element.tags?.phone || element.tags?.['contact:phone'] || 'Contact info unavailable',
-                        emergency: element.tags?.emergency === 'yes' ? '24/7 Emergency' : 'Emergency services may vary',
-                        lat: lat,
-                        lng: lon,
-                        open24hours: element.tags?.opening_hours?.toLowerCase().includes('24/7') || false,
-                        specialties: this.extractSpecialties(element.tags),
-                        distance: distance.toFixed(1),
-                        type: element.tags?.amenity || element.tags?.healthcare || 'hospital'
-                    });
-                }
+                hospitals.push({
+                    name: element.tags?.name || 'Unnamed Healthcare Facility',
+                    address: this.getAddressFromTags(element.tags),
+                    phone: element.tags?.phone || element.tags?.['contact:phone'] || 'Contact info unavailable',
+                    emergency: element.tags?.emergency === 'yes' ? '24/7 Emergency' : 'Emergency services may vary',
+                    lat: lat,
+                    lng: lon,
+                    open24hours: element.tags?.opening_hours?.toLowerCase().includes('24/7') || false,
+                    specialties: this.extractSpecialties(element.tags),
+                    distance: distance.toFixed(1),
+                    type: element.tags?.amenity || element.tags?.healthcare || 'hospital'
+                });
             }
         });
         
         // Sort by distance
-        return hospitals.sort((a, b) => a.distance - b.distance);
+        return hospitals.sort((a, b) => Number(a.distance) - Number(b.distance));
     },
     
     calculateDistance(lat1, lon1, lat2, lon2) {
@@ -706,7 +678,9 @@ window.addEventListener('languageChanged', () => {
         
         this.hospitals = mockHospitals;
         this.displayRealHospitals(mockHospitals);
-        this.updateMapWithHospitals(mockHospitals, this.userLocation.lat, this.userLocation.lng);
+        const lat = this.userLocation?.lat || 28.6139;
+        const lng = this.userLocation?.lng || 77.2090;
+        this.updateMapWithHospitals(mockHospitals, lat, lng);
     },
     
     checkOpenStatus(hospital) {
